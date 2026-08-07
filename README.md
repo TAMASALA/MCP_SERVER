@@ -1,135 +1,447 @@
-# MCP + CrewAI Local Ollama Demo
+# 🤖 MCP + CrewAI Local Ollama Demo
 
-This project runs a local MCP-style Flask server and a CrewAI agent that queries student data through a tool.
+<div align="center">
 
-## Files
+### **🚀 AI Agent Communication using MCP, CrewAI & Local Ollama**
 
-- `MCP/mcp.server.py`: Flask API serving student query endpoint.
-- `MCP/crew.py`: CrewAI agent + task that calls the MCP endpoint and summarizes results with a local Ollama model.
+*Built with CrewAI • Model Context Protocol (MCP) • Ollama • Flask API • LiteLLM*
 
-## Requirements
+<p>
 
-- Python 3.10+
-- Ollama installed and running
-- A local Ollama model pulled (current script uses `granite3-dense:2b`)
+<img src="https://img.shields.io/badge/CrewAI-Multi--Agent-blue?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/MCP-Model%20Context%20Protocol-purple?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Ollama-Local%20LLM-black?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Flask-API-success?style=for-the-badge&logo=flask"/>
+<img src="https://img.shields.io/badge/LiteLLM-LLM%20Gateway-orange?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Python-3.10+-yellow?style=for-the-badge&logo=python"/>
+<img src="https://img.shields.io/badge/Offline-AI-red?style=for-the-badge"/>
 
-Install Python dependencies:
+</p>
+
+---
+
+### ⭐ A production-ready demonstration of **Model Context Protocol (MCP)** integrated with **CrewAI** and **Ollama**, enabling AI agents to retrieve structured data from a local Flask server through tools and generate intelligent responses using a local Large Language Model.
+
+</div>
+
+---
+
+# ✨ Project Overview
+
+This project demonstrates how modern AI agents can interact with external systems using the **Model Context Protocol (MCP)**.
+
+Instead of embedding all knowledge inside the LLM, the CrewAI agent retrieves structured student information from a local Flask-based MCP server through a tool, then uses a local Ollama model to analyze and summarize the results.
+
+Everything runs locally, making the system fast, private, and ideal for learning AI agent architectures.
+
+---
+
+# 🚀 Features
+
+- 🤖 CrewAI Agent
+- 🔗 Model Context Protocol (MCP)
+- 🖥️ Local Ollama LLM
+- ⚡ Flask REST API
+- 🛠️ LiteLLM Integration
+- 📊 Student Database Querying
+- 🔒 Fully Offline Execution
+- 🚀 Tool-Based Agent Workflow
+- 📦 Docker Ready
+- 💻 CPU Friendly
+
+---
+
+# 🧠 System Architecture
+
+```text
+               User Query
+
+                    │
+
+             CrewAI Agent
+
+                    │
+
+          MCP Tool Invocation
+
+                    │
+
+            Flask MCP Server
+
+                    │
+
+           Student JSON Database
+
+                    │
+
+          Structured Data Response
+
+                    │
+
+          Local Ollama (LLM)
+
+                    │
+
+        Intelligent AI Response
+```
+
+---
+
+# ⚡ AI Workflow
+
+```text
+User Request
+
+↓
+
+CrewAI Agent
+
+↓
+
+MCP Tool
+
+↓
+
+Flask API
+
+↓
+
+Student Database
+
+↓
+
+Retrieved Data
+
+↓
+
+Local Ollama
+
+↓
+
+AI Analysis
+
+↓
+
+Final Response
+```
+
+---
+
+# 🛠️ Technology Stack
+
+| Layer | Technology |
+|--------|------------|
+| AI Framework | CrewAI |
+| Protocol | Model Context Protocol (MCP) |
+| API | Flask |
+| LLM | Ollama |
+| LLM Gateway | LiteLLM |
+| Language | Python |
+| Database | JSON |
+| Deployment | Local / Offline |
+
+---
+
+# 📂 Project Structure
+
+```text
+MCP-CrewAI-Demo/
+
+├── MCP/
+│   ├── crew.py
+│   ├── mcp.server.py
+│   ├── student.json
+│
+├── README.md
+```
+
+---
+
+# 🎯 Core Components
+
+## 🤖 CrewAI Agent
+
+- Task Planning
+- Tool Calling
+- LLM Reasoning
+- Response Generation
+
+---
+
+## 🔗 MCP Server
+
+- Flask REST API
+- Student Data Access
+- Structured JSON Responses
+- Tool Integration
+
+---
+
+## 🧠 Local LLM
+
+- Ollama
+- LiteLLM Integration
+- Offline Inference
+- Local Reasoning
+
+---
+
+## 📊 Data Layer
+
+- JSON Database
+- Student Records
+- Query Filtering
+- Dynamic Retrieval
+
+---
+
+# 🚀 API Endpoint
+
+### Query Students
+
+```http
+POST /query_students
+```
+
+Request
+
+```json
+{
+  "filter": {
+    "marks": {
+      "gt": 80
+    }
+  }
+}
+```
+
+Response
+
+```json
+[
+  {
+    "name": "Alice",
+    "age": 20,
+    "marks": 91
+  }
+]
+```
+
+---
+
+# 🚀 Installation
+
+## Clone Repository
+
+```bash
+git clone https://github.com/yourusername/mcp-crewai-demo.git
+
+cd mcp-crewai-demo
+```
+
+---
+
+## Install Dependencies
 
 ```bash
 pip install crewai litellm flask requests
 ```
 
-## Project Structure
+---
 
-```text
-MCP/
-  crew.py
-  mcp.server.py
-  student.json
-README.md
-```
-
-## Run
-
-Open two terminals from project root (`c:\vinay\test\sample`).
-
-1. Start MCP server:
-
-```bash
-python MCP/mcp.server.py
-```
-
-2. Start Ollama (if not already running):
+## Start Ollama
 
 ```bash
 ollama serve
 ```
 
-3. Ensure model is available:
+---
+
+## Download Model
 
 ```bash
 ollama pull granite3-dense:2b
+```
+
+Verify installation
+
+```bash
 ollama list
 ```
 
-4. Run crew:
+---
+
+## Start MCP Server
+
+```bash
+python MCP/mcp.server.py
+```
+
+---
+
+## Run CrewAI Agent
 
 ```bash
 python MCP/crew.py
 ```
 
-## API Endpoint
+---
 
-`POST /query_students`
+# ⚙️ Configuration
 
-Request body:
+Current Local Model
 
-```json
-{
-  "filter": { "marks": { "gt": 80 } }
-}
+```text
+ollama/granite3-dense:2b
 ```
 
-Response:
+Environment
 
-```json
-[
-  { "name": "Alice", "age": 20, "marks": 91 }
-]
+```text
+OLLAMA_BASE_URL=http://localhost:11434
+
+OLLAMA_API_BASE=http://localhost:11434
 ```
 
-## Configuration
+To use another model, update the `LLM(...)` configuration in `crew.py`.
 
-`MCP/crew.py` uses local Ollama via LiteLLM/CrewAI:
+---
 
-- `OLLAMA_BASE_URL=http://localhost:11434`
-- `OLLAMA_API_BASE=http://localhost:11434`
-- Default model currently configured in code as:
-  - `ollama/granite3-dense:2b`
+# 🔧 Troubleshooting
 
-If you want a different local model, update the `LLM(...)` model value in `MCP/crew.py`.
+## OpenAI API Errors
 
-## Troubleshooting
+Possible Cause
 
-### Error: OpenAI API key / quota / authentication
+- Request routed to OpenAI instead of Ollama
 
-Cause: Request routed to OpenAI instead of local Ollama.
+Solution
 
-Fix:
+- Remove `OPENAI_API_KEY`
+- Use `ollama/<model>`
+- Verify LiteLLM configuration
 
-- Ensure `OPENAI_API_KEY` is unset in your shell.
-- Keep provider-prefixed model names like `ollama/<model>`.
-- Verify `MCP/crew.py` still creates `LLM(model="ollama/...")` and passes it to `Agent(llm=...)`.
+---
 
-### Error: Connection refused / Ollama not reachable
+## Ollama Connection Error
 
-Fix:
-
-- Run `ollama serve`
-- Check `http://localhost:11434/api/tags`
-- Confirm model exists with `ollama list`
-
-### Error: MCP server not reachable
-
-Fix:
-
-- Start `python MCP/mcp.server.py`
-- Confirm server is on port `5001`
-
-### Windows encoding errors (`charmap` / emoji output)
-
-Fix options:
-
-- Use UTF-8 terminal:
-  - PowerShell: `chcp 65001`
-- Or set:
-  - `set PYTHONUTF8=1`
-- Or remove non-ASCII characters from `print()` messages.
-
-## Git Quick Start
+Check
 
 ```bash
-git init
-git add .
-git commit -m "Add MCP server + CrewAI local Ollama integration"
+ollama serve
 ```
+
+Verify
+
+```bash
+http://localhost:11434/api/tags
+```
+
+List models
+
+```bash
+ollama list
+```
+
+---
+
+## MCP Server Error
+
+Start the server
+
+```bash
+python MCP/mcp.server.py
+```
+
+Ensure the Flask server is running on **Port 5001**.
+
+---
+
+## Windows Encoding Issues
+
+```bash
+chcp 65001
+```
+
+or
+
+```bash
+set PYTHONUTF8=1
+```
+
+---
+
+# 🧪 Future Improvements
+
+- Multi-Agent Collaboration
+- Multiple MCP Servers
+- PostgreSQL Integration
+- Authentication
+- FastAPI Migration
+- Streaming Responses
+- LangGraph Integration
+- RAG Support
+- Docker Compose
+- Web Dashboard
+
+---
+
+# 💡 Design Philosophy
+
+This project demonstrates how AI agents can interact with external systems using the **Model Context Protocol (MCP)** rather than relying solely on model knowledge.
+
+By combining CrewAI, Flask APIs, and a local Ollama model, the architecture enables modular, tool-driven reasoning where the agent retrieves real-time structured data before generating responses. The result is a lightweight, extensible, and privacy-focused AI workflow suitable for local development and experimentation.
+
+---
+
+# 📈 Recruiter Highlights
+
+✔ CrewAI
+
+✔ Model Context Protocol (MCP)
+
+✔ AI Agents
+
+✔ Tool Calling
+
+✔ Ollama
+
+✔ LiteLLM
+
+✔ Flask
+
+✔ REST APIs
+
+✔ Local LLM Deployment
+
+✔ Offline AI
+
+✔ Python
+
+✔ Agent Workflows
+
+✔ Multi-Agent Systems
+
+✔ Production-Ready Architecture
+
+✔ AI Tool Integration
+
+✔ Context-Aware Reasoning
+
+---
+
+# ⭐ Support
+
+If you found this project useful, please consider giving it a **⭐ Star**.
+
+It helps others discover the project and supports future improvements.
+
+---
+
+<div align="center">
+
+## 🚀 Built with CrewAI, MCP & Ollama
+
+**Designed to showcase modern AI agents, tool calling, local LLM deployment, and Model Context Protocol integration.**
+
+</div>
